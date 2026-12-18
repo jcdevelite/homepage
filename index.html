@@ -45,6 +45,7 @@ h2{font-size:clamp(34px,5.1vw,70px);letter-spacing:-.065em;line-height:1.02;font
 .photo.video-preview video{display:block;width:100%;height:100%;object-fit:contain;position:relative}
 .video-load-status{position:absolute;bottom:12px;left:12px;right:12px;color:white;background:#101010c7;border-radius:4px;padding:8px 10px;text-align:center;font-size:12px;z-index:2}.video-load-status[hidden],#detailVideoStatus[hidden]{display:none}
 .service:hover img{transform:scale(1.045)}
+.service[data-service="eventos"] .photo img{object-position:center 75%;filter:none}
 .service[data-service="estudio"] .photo img{object-position:center 65%;filter:none}
 .service[data-service="marketing"] .photo img{object-position:center 10%;filter:none}
 .service-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 0}
@@ -65,7 +66,8 @@ h2{font-size:clamp(34px,5.1vw,70px);letter-spacing:-.065em;line-height:1.02;font
 .wa{position:fixed;bottom:24px;right:24px;background:var(--green);color:white;border:0;width:58px;height:58px;border-radius:50%;box-shadow:0 6px 24px #0006;display:grid;place-items:center;z-index:30;transition:transform .2s}.wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px;fill:currentColor}
 dialog{background:#151515;color:white;border:1px solid #555;border-radius:10px;padding:0;width:min(690px,calc(100% - 28px));max-height:88vh;overflow:auto;box-shadow:0 12px 70px #0008}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
 .dialog-inner{padding:30px}.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:20px}.close{border:none;background:#303030;color:white;font-size:20px;width:38px;height:38px;border-radius:50%;flex:none}
-dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:280px;object-fit:cover;border-radius:5px;margin-bottom:20px}#detailDialog[data-service="estudio"] .dialog-photo{max-height:min(72vh,680px);object-fit:contain;background:#111}
+dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:280px;object-fit:cover;border-radius:5px;margin-bottom:20px}#detailDialog[data-service="eventos"] .dialog-photo{max-height:min(72vh,680px);object-fit:contain;background:#111}
+#detailDialog[data-service="estudio"] .dialog-photo{max-height:min(72vh,680px);object-fit:contain;background:#111}
 #detailDialog[data-service="marketing"] .dialog-photo{max-height:min(60vh,520px);object-fit:contain;background:#111} .dialog-video{display:block;width:100%;max-height:60vh;object-fit:contain;background:#111;border-radius:5px;margin-bottom:20px}.dialog-video[hidden],.dialog-photo[hidden]{display:none}
 .detail-list{padding-left:18px;line-height:1.8;color:#d3d3d3;margin:16px 0 26px}
 .notice{color:#aaa;font-size:13px;line-height:1.6;margin:10px 0 20px}
@@ -90,7 +92,7 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
 
 <main id="inicio">
  <section class="hero" aria-labelledby="hero-title">
-  <img class="hero-photo" src="./media/portada.webp" alt="" fetchpriority="high" onerror="this.onerror=null;this.src='https://framerusercontent.com/images/2ilIyfO5iuN5lr75VupRTZ8VJtg.jpeg?width=1920'">
+  <img class="hero-photo" src="./media/portada.webp" alt="" fetchpriority="high">
   <div class="hero-inner">
    <div class="kicker">Agencia creativa · Productora audiovisual · Estudio</div>
    <h1 id="hero-title">Creatividad<br>sin límites.</h1>
@@ -101,18 +103,18 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
 
  <section class="wrap section" id="servicios">
   <div class="section-head"><h2>Lo que hacemos.</h2><p>Explora nuestros servicios y descubre cómo podemos darle vida a tu próximo proyecto.</p></div>
-  <!-- Fotos propias: subir marketing.webp, eventos.jpg, estudio.jpg y el video original en media/. Mientras falten, se conservan las imágenes ilustrativas. -->
+  <!-- Portafolio propio de Studio Élite. Los archivos se encuentran en media/. -->
   <div class="service-grid">
    <button class="service" data-service="marketing" type="button">
-    <div class="photo"><img loading="lazy" src="./media/marketing.webp" alt="Diseño publicitario de maquinaria Takashi" onerror="this.onerror=null;this.src='https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI1LTA0L3NyLWltYWdlLTA0MDQyMDI1LW1rMDktcy00MjhfMS5qcGc.jpg'"></div>
+    <div class="photo"><img loading="lazy" src="./media/marketing.webp" alt="Diseño publicitario de maquinaria Takashi"></div>
     <div class="service-caption"><div><h3>Marketing y publicidad</h3><small>Contenido y estrategia para empresas</small></div><span class="arrow" aria-hidden="true">↗</span></div>
    </button>
    <button class="service" data-service="eventos" type="button">
-    <div class="photo"><img loading="lazy" src="./media/eventos.jpg" alt="Recepción de una boda" onerror="this.onerror=null;this.src='https://images.squarespace-cdn.com/content/v1/5f1174c37a9d590bd36f4a94/fbe42bc5-ce01-40b4-8677-986a05aba48c/rug-1.jpg'"></div>
+    <div class="photo"><img loading="lazy" src="./media/eventos.jpg" alt="Pareja celebrando una revelación de género rodeada de confeti"></div>
     <div class="service-caption"><div><h3>Eventos</h3><small>Momentos que merecen ser recordados</small></div><span class="arrow" aria-hidden="true">↗</span></div>
    </button>
    <button class="service" data-service="estudio" type="button">
-    <div class="photo"><img loading="lazy" src="./media/estudio.jpg" alt="Retrato de dos personas formando un corazón con las manos, fotografía de Studio Élite" onerror="this.onerror=null;this.src='https://images.squarespace-cdn.com/content/v1/67facc5df5d7ce0df412c613/3b8b1767-ece0-4c35-a63a-dc2cc303b83a/headshots.png'"></div>
+    <div class="photo"><img loading="lazy" src="./media/estudio.jpg" alt="Retrato de dos personas formando un corazón con las manos, fotografía de Studio Élite"></div>
     <div class="service-caption"><div><h3>Estudio fotográfico</h3><small>Retratos y sesiones profesionales</small></div><span class="arrow" aria-hidden="true">↗</span></div>
    </button>
    <button class="service" data-service="audiovisual" type="button" aria-label="Ver producción audiovisual y video detrás de cámaras">
@@ -142,7 +144,7 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
   </form>
  </section>
 </main>
-<footer class="wrap footer"><a class="logo" href="#inicio">STUDIO <span>ÉLITE</span></a><p>© <span id="year"></span> Studio Élite. Morales, Izabal.<br>Vista conceptual · Imágenes ilustrativas.</p></footer>
+<footer class="wrap footer"><a class="logo" href="#inicio">STUDIO <span>ÉLITE</span></a><p>© <span id="year"></span> Studio Élite. Morales, Izabal.</p></footer>
 <button class="wa" type="button" aria-label="Contactar por WhatsApp" data-wa="Hola, me gustaría recibir información de Studio Élite.">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.91 9.91 0 0 0-8.6 14.83L2 22l5.3-1.39A9.98 9.98 0 1 0 12.04 2Zm0 18.2a8.2 8.2 0 0 1-4.19-1.14l-.29-.17-3.15.82.84-3.07-.19-.3a8.2 8.2 0 1 1 6.98 3.86Zm4.51-6.14c-.25-.12-1.45-.71-1.68-.8-.23-.08-.4-.12-.56.13-.16.25-.64.8-.78.96-.14.17-.28.18-.53.06-.25-.13-1.04-.39-1.98-1.23-.73-.65-1.22-1.45-1.36-1.7-.14-.25 0-.39.11-.51.11-.11.25-.28.37-.43.12-.14.16-.24.25-.4.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.59.13.16 1.77 2.69 4.28 3.77.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
 </button>
