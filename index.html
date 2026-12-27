@@ -74,6 +74,26 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
 @media(max-width:840px){.links{gap:18px}.header .btn{display:none}.hero{min-height:520px;height:72svh}.section{padding:65px 0}.about,.contact{grid-template-columns:1fr;gap:28px}.about{padding:50px 0}}
 @media(max-width:600px){.header{height:68px}.menu-toggle{display:block}.links{display:none;position:absolute;top:68px;left:0;width:100%;padding:22px 4%;background:#151515;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid #2a2a2a}.hero{height:70svh;min-height:465px}.hero-photo{object-position:center 53%}.hero-inner{padding-bottom:40px}h1{font-size:clamp(55px,12.5vw,88px);letter-spacing:-.075em}.hero p{font-size:15px}.service-grid{grid-template-columns:1fr;gap:25px}.photo{aspect-ratio:16/10}.section-head{display:block}.section-head p{margin-top:10px}.section{padding:55px 0}.two{grid-template-columns:1fr}.footer{align-items:start;flex-direction:column;padding-bottom:85px}.wa{width:54px;height:54px;right:16px;bottom:16px}.dialog-inner{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+
+/* Galería de estudio: conserva la portada existente y muestra cada fotografía completa. */
+.studio-gallery{position:relative;min-width:0;align-self:stretch}
+.studio-gallery .service{width:100%}
+.studio-photo{background:#0e1013;touch-action:pan-y pinch-zoom;user-select:none}
+.studio-track{height:100%;width:100%;display:flex;transition:transform .35s ease;will-change:transform}
+.service[data-service="estudio"] .studio-track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;transform:none!important;transition:none}
+.service[data-service="estudio"] .studio-track img:first-child{object-fit:cover;object-position:center 65%}
+.studio-controls{position:absolute;inset:0 0 auto;aspect-ratio:16/10;pointer-events:none}
+.gallery-arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#101010b8;color:#fff;font-size:30px;line-height:1;position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;z-index:2}
+.gallery-prev{left:12px}.gallery-next{right:12px}
+.gallery-arrow:hover{background:#101010}
+.gallery-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#101010c9;color:white;padding:5px 10px;border-radius:12px;font-size:12px;line-height:1;white-space:nowrap;pointer-events:none}
+#detailImageWrap{position:relative}
+#detailImageWrap .dialog-photo{display:block}
+#detailImageWrap .dialog-photo[hidden]{display:none}
+#detailGalleryControls{position:absolute;inset:0;pointer-events:none}
+#detailGalleryControls[hidden]{display:none}
+#detailDialog[data-service="estudio"] .dialog-photo{touch-action:pan-y pinch-zoom;user-select:none}
+@media(prefers-reduced-motion:reduce){.studio-track{transition:none}}
 </style>
 </head>
 <body>
@@ -113,10 +133,13 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
     <div class="photo"><img loading="lazy" src="./media/eventos.jpg" alt="Pareja celebrando una revelación de género rodeada de confeti"></div>
     <div class="service-caption"><div><h3>Eventos</h3><small>Momentos que merecen ser recordados</small></div><span class="arrow" aria-hidden="true">↗</span></div>
    </button>
+   <div class="studio-gallery" id="studioGallery">
    <button class="service" data-service="estudio" type="button">
-    <div class="photo"><img loading="lazy" src="./media/estudio.jpg" alt="Retrato de dos personas formando un corazón con las manos, fotografía de Studio Élite"></div>
+    <div class="photo studio-photo" id="studioPhoto" aria-label="Galería de estudio fotográfico"><div class="studio-track" id="studioTrack"><img loading="lazy" src="./media/estudio.jpg" alt="Retrato de dos personas formando un corazón con las manos, fotografía de Studio Élite" draggable="false"><img loading="lazy" src="./media/RXV-18.webp" alt="Retrato familiar de madre e hija abrazadas" draggable="false" aria-hidden="true"><img loading="lazy" src="./media/RXV-21.webp" alt="Madre e hija sonriendo durante una sesión fotográfica" draggable="false" aria-hidden="true"><img loading="lazy" src="./media/RXV-32.webp" alt="Padre e hija en una sesión fotográfica" draggable="false" aria-hidden="true"><img loading="lazy" src="./media/RXV-39.webp" alt="Retrato de familia en Studio Élite" draggable="false" aria-hidden="true"></div></div>
     <div class="service-caption"><div><h3>Estudio fotográfico</h3><small>Retratos y sesiones profesionales</small></div><span class="arrow" aria-hidden="true">↗</span></div>
    </button>
+    <div class="studio-controls" id="studioControls"><button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior de estudio fotográfico">‹</button><button class="gallery-arrow gallery-next" type="button" aria-label="Siguiente foto de estudio fotográfico">›</button><span class="gallery-count" aria-live="polite">1 / 5</span></div>
+   </div>
    <button class="service" data-service="audiovisual" type="button" aria-label="Ver producción audiovisual y video detrás de cámaras">
     <div class="photo video-preview"><video id="audiovisualPreview" poster="./media/audiovisual-poster.webp?v=56f791a4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="video-load-status" id="previewVideoStatus" role="status" hidden></span></div>
     <div class="service-caption"><div><h3>Producción audiovisual</h3><small>Video profesional, comerciales y dron</small></div><span class="arrow" aria-hidden="true">↗</span></div>
@@ -150,7 +173,7 @@ dialog h2{font-size:clamp(34px,5vw,52px)} .dialog-photo{width:100%;max-height:28
 </button>
 <dialog id="detailDialog"><div class="dialog-inner">
  <div class="dialog-top"><h2 id="detailTitle"></h2><button type="button" class="close" aria-label="Cerrar">×</button></div>
- <img class="dialog-photo" id="detailImg" alt="">
+ <div id="detailImageWrap"><img class="dialog-photo" id="detailImg" alt="" draggable="false"><div id="detailGalleryControls" hidden><button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior de la galería">‹</button><button class="gallery-arrow gallery-next" type="button" aria-label="Siguiente foto de la galería">›</button><span class="gallery-count" aria-live="polite">1 / 5</span></div></div>
  <video class="dialog-video" id="detailVideo" controls playsinline preload="none" poster="./media/audiovisual-poster.webp?v=56f791a4" hidden></video>
  <p class="notice" id="detailVideoStatus" role="status" hidden></p>
  <p class="muted" id="detailDescription"></p>
@@ -248,13 +271,56 @@ if(previewVideo){
  document.addEventListener("visibilitychange",updatePreview);
  if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",updatePreview);
 }
+
+const studioGallery=document.querySelector("#studioGallery"), studioPhoto=document.querySelector("#studioPhoto"), studioTrack=document.querySelector("#studioTrack");
+const studioImages=Array.from(studioTrack.querySelectorAll("img")), studioControls=document.querySelector("#studioControls"), detailGalleryControls=document.querySelector("#detailGalleryControls");
+let studioIndex=0, suppressStudioClickUntil=0;
+function showStudioPhoto(index){
+ studioIndex=(index+studioImages.length)%studioImages.length;
+ studioTrack.style.transform="translateX(-"+(studioIndex*100)+"%)";
+ studioImages.forEach((img,i)=>{if(i===studioIndex)img.removeAttribute("aria-hidden");else img.setAttribute("aria-hidden","true")});
+ const counter=(studioIndex+1)+" / "+studioImages.length;
+ studioControls.querySelector(".gallery-count").textContent=counter;
+ detailGalleryControls.querySelector(".gallery-count").textContent=counter;
+ if(dialog.dataset.service==="estudio"){
+  detailImg.src=studioImages[studioIndex].src;detailImg.alt=studioImages[studioIndex].alt;
+ }
+}
+function bindStudioControls(controls){
+ controls.querySelector(".gallery-prev").addEventListener("click",()=>showStudioPhoto(studioIndex-1));
+ controls.querySelector(".gallery-next").addEventListener("click",()=>showStudioPhoto(studioIndex+1));
+}
+bindStudioControls(studioControls);bindStudioControls(detailGalleryControls);
+function bindGallerySwipe(element,isStudioCard){
+ let start=null;
+ element.addEventListener("pointerdown",e=>{if(e.isPrimary&&e.button===0)start={x:e.clientX,y:e.clientY,id:e.pointerId}});
+ element.addEventListener("pointercancel",()=>{start=null});
+ element.addEventListener("pointerup",e=>{
+  if(!start||start.id!==e.pointerId){start=null;return}
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+  if((isStudioCard||dialog.dataset.service==="estudio")&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){
+   if(isStudioCard)suppressStudioClickUntil=performance.now()+450;
+   if(e.cancelable)e.preventDefault();
+   showStudioPhoto(studioIndex+(dx<0?1:-1));
+  }
+ });
+ element.addEventListener("dragstart",e=>e.preventDefault());
+}
+bindGallerySwipe(studioPhoto,true);
+bindGallerySwipe(detailImg,false);
+dialog.addEventListener("keydown",e=>{if(dialog.dataset.service==="estudio"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();showStudioPhoto(studioIndex+(e.key==="ArrowRight"?1:-1))}});
+studioGallery.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();showStudioPhoto(studioIndex+(e.key==="ArrowRight"?1:-1))}});
+
 document.querySelectorAll("[data-service]").forEach(card=>card.addEventListener("click",()=>{
+ if(card.dataset.service==="estudio"&&performance.now()<suppressStudioClickUntil)return;
  const data=serviceData[card.dataset.service],img=card.querySelector("img"),video=card.querySelector("video");
  dialog.dataset.service=card.dataset.service;
+ detailGalleryControls.hidden=card.dataset.service!=="estudio";
  document.querySelector("#detailTitle").textContent=data.title;
  document.querySelector("#detailDescription").textContent=data.description;
  detailVideo.pause();detailVideo.hidden=!video;detailImg.hidden=Boolean(video);videoStatus(detailVideoStatus,"");
  if(video){previewVideo.pause();detailVideo.muted=true}
+ else if(card.dataset.service==="estudio"){showStudioPhoto(studioIndex)}
  else if(img){detailImg.src=img.src;detailImg.alt=img.alt}
  const list=document.querySelector("#detailServices");list.replaceChildren();
  data.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.appendChild(li)});
